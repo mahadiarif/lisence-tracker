@@ -252,7 +252,7 @@ class DocumentController extends Controller implements HasMiddleware
     /**
      * Secure file download / stream.
      */
-    public function viewFile($id)
+    public function viewFile(Request $request, $id)
     {
         $document = BusinessDocument::findOrFail($id);
 
@@ -260,8 +260,13 @@ class DocumentController extends Controller implements HasMiddleware
             abort(404, 'Physical file not found on storage server.');
         }
 
-        // Return streamed response of the private file
-        return Storage::download($document->file_path, basename($document->file_path));
+        // If ?download=1 is set, download the file
+        if ($request->has('download')) {
+            return Storage::download($document->file_path, basename($document->file_path));
+        }
+
+        // Return inline stream response
+        return Storage::response($document->file_path);
     }
 
     /**

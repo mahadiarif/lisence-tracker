@@ -40,10 +40,15 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
-            max-width: 150px;
-            white-space: nowrap;
+            max-width: 300px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .active-business-pill-text {
             overflow: hidden;
             text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .active-business-pill.danger {
             background-color: var(--destructive-foreground);
@@ -56,6 +61,73 @@
             height: 18px;
             stroke-width: 2;
             flex-shrink: 0;
+        }
+        .main-content {
+            min-width: 0;
+            overflow-x: hidden;
+        }
+        /* Collapsed Sidebar Override */
+        @media (min-width: 1025px) {
+            .sidebar.collapsed {
+                width: 70px !important;
+                overflow-x: hidden;
+            }
+            .sidebar.collapsed ~ .main-content {
+                margin-left: 70px !important;
+            }
+            .sidebar.collapsed .sidebar-header {
+                display: flex !important;
+                justify-content: center;
+                padding: 1.25rem 0.5rem;
+                position: relative;
+            }
+            .sidebar.collapsed .sidebar-logo-text,
+            .sidebar.collapsed .sidebar-section-title {
+                display: none !important;
+            }
+            .sidebar.collapsed .sidebar-logo {
+                justify-content: center;
+            }
+            .sidebar.collapsed .sidebar-logo-icon {
+                margin: 0;
+                transition: opacity 0.2s ease;
+            }
+            .sidebar.collapsed .sidebar-collapse-btn {
+                display: none !important;
+            }
+            .sidebar.collapsed .sidebar-expand-btn {
+                display: flex !important;
+                opacity: 0;
+                transition: opacity 0.2s ease;
+                pointer-events: none;
+                width: 36px;
+                height: 36px;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+            .sidebar.collapsed .sidebar-header:hover .sidebar-logo-icon {
+                opacity: 0;
+            }
+            .sidebar.collapsed .sidebar-header:hover .sidebar-expand-btn {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .sidebar.collapsed .sidebar-link {
+                opacity: 1 !important;
+                visibility: visible !important;
+                justify-content: center;
+                padding: 0.75rem 0;
+                margin: 0.25rem 0.5rem;
+            }
+            .sidebar.collapsed .sidebar-link svg {
+                margin: 0;
+                opacity: 1 !important;
+            }
+            .sidebar.collapsed .sidebar-link-text {
+                display: none !important;
+            }
         }
     </style>
 </head>
@@ -91,42 +163,42 @@
                     
                     <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        Dashboard
+                        <span class="sidebar-link-text">Dashboard</span>
                     </a>
                     
                     <a href="{{ route('mother-businesses.index') }}" class="sidebar-link {{ request()->routeIs('mother-businesses.*') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                        Mother Businesses
+                        <span class="sidebar-link-text">Mother Businesses</span>
                     </a>
                     
                     <a href="{{ route('businesses.index') }}" class="sidebar-link {{ request()->routeIs('businesses.*') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1M9 15h1m-1 4h1m4-4h1"/></svg>
-                        Businesses / Branches
+                        <span class="sidebar-link-text">Businesses / Branches</span>
                     </a>
                     
                     <a href="{{ route('documents.index') }}" class="sidebar-link {{ request()->routeIs('documents.index') || request()->routeIs('documents.create') || request()->routeIs('documents.edit') || request()->routeIs('documents.show') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        Documents & Licenses
+                        <span class="sidebar-link-text">Documents & Licenses</span>
                     </a>
                     
                     <a href="{{ route('documents.expiring') }}" class="sidebar-link {{ request()->routeIs('documents.expiring') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                        Expiring Soon
+                        <span class="sidebar-link-text">Expiring Soon</span>
                     </a>
                     
                     <a href="{{ route('documents.expired') }}" class="sidebar-link {{ request()->routeIs('documents.expired') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
-                        Expired
+                        <span class="sidebar-link-text">Expired</span>
                     </a>
                     
                     <a href="{{ route('reports.index') }}" class="sidebar-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                        Reports
+                        <span class="sidebar-link-text">Reports</span>
                     </a>
                     
                     <a href="{{ route('settings.index') }}" class="sidebar-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        Settings
+                        <span class="sidebar-link-text">Settings</span>
                     </a>
                 </div>
             </nav>
@@ -144,14 +216,14 @@
                     </button>
                     <nav class="breadcrumb">
                         @if(Auth::user() && Auth::user()->motherBusiness)
-                            <span class="active-business-pill" style="display: inline-flex; align-items: center; gap: 6px;">
+                            <span class="active-business-pill">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                                {{ Auth::user()->motherBusiness->name }}
+                                <span class="active-business-pill-text">{{ Auth::user()->motherBusiness->name }}</span>
                             </span>
                         @else
-                            <span class="active-business-pill danger" style="display: inline-flex; align-items: center; gap: 6px;">
+                            <span class="active-business-pill danger">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                                No Active Mother Business
+                                <span class="active-business-pill-text">No Active Mother Business</span>
                             </span>
                         @endif
                     </nav>

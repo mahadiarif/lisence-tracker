@@ -74,11 +74,30 @@
                 </div>
             @endif
 
-            <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 10px;">
+            <div class="edit-staff-footer">
                 <a href="{{ route('settings.index') }}" class="btn btn-secondary">Cancel</a>
                 <button type="submit" class="btn btn-primary">Update User Account</button>
             </div>
         </div>
     </form>
 </div>
+
+@push('scripts')
+<style>
+.edit-staff-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+@media (max-width: 480px) {
+    .edit-staff-footer { flex-direction: column; }
+    .edit-staff-footer .btn { width: 100%; justify-content: center; }
+}
+</style>
+@endpush
+
 @endsection
